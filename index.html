@@ -7,6 +7,15 @@
     <!-- TITLE -->
     <title>Novashop</title>
 
+    <!-- FONT AWESOME -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
     <!-- CUSTOM STYLES -->
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
@@ -14,7 +23,24 @@
     <!-- ========================= -->
     <!-- MAIN CONTAINER -->
     <!-- ========================= -->
-    <div class="shop"></div>
+    <div class="shop">
+      <!-- HEADER -->
+      <header class="shop-header">
+        <h1 class="shop-header__brand">
+          <span class="shop-header__logo fas fa-bag-shopping"></span>
+          NovaShop
+        </h1>
+
+        <a
+          class="shop-header__cart"
+          href="#cart"
+          aria-label="Mi carrito de productos"
+        >
+          <span class="shop-header__cart-icon fas fa-cart-shopping"></span>
+          <span class="shop-header__cart-count" aria-hidden="true"> 2 </span>
+        </a>
+      </header>
+    </div>
     <script src="./js/app.js"></script>
   </body>
 </html>

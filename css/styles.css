@@ -140,3 +140,55 @@ body {
   border: 2px solid var(--color-border);
   border-radius: 10px;
 }
+
+/* =========================
+    2. CABECERA DE LA TIENDA
+   ========================= */
+
+.shop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--spacing-2);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.shop-header__brand {
+  color: var(--color-text-primary);
+  font-size: 1.7rem;
+}
+
+.shop-header__logo {
+  color: var(--color-primary);
+}
+
+.shop-header__cart {
+  position: relative;
+  text-decoration: none;
+}
+
+.shop-header__cart-icon {
+  color: var(--color-text-primary);
+  font-size: 1.5rem;
+}
+
+.shop-header__cart-count {
+  position: absolute;
+  width: 1.3rem;
+  height: 1.3rem;
+  top: -0.7rem;
+  right: -0.5rem;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border: 2px solid var(--color-border);
+  transition: background-color 0.2s;
+}
+
+.shop-header__cart:hover .shop-header__cart-count,
+.shop-header__cart:focus-visible .shop-header__cart-count {
+  background-color: var(--color-primary-hover);
+}
