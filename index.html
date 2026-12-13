@@ -119,6 +119,47 @@
             </li>
           </ul>
         </section>
+
+        <!-- SHOPPING CART -->
+        <section class="cart" id="cart" aria-labelledby="cart-title">
+          <header class="cart__header">
+            <h2 class="cart__title" id="cart-title">Mi carrito</h2>
+
+            <span class="cart__count" aria-live="polite"> 2 productos </span>
+          </header>
+
+          <ul class="cart__items">
+            <!-- ADDED PRODUCT -->
+            <li class="cart-item">
+              <span class="cart-item__name"> Teclado </span>
+
+              <data class="cart-item__price" value="80.00"> S/ 80.00 </data>
+
+              <button
+                class="cart-item__remove-button"
+                type="button"
+                aria-label="Eliminar Teclado del carrito"
+              >
+                <span class="fas fa-trash car-item__remove-icon"></span>
+              </button>
+            </li>
+
+            <!-- ADDED PRODUCT -->
+            <li class="cart-item">
+              <span class="cart-item__name"> Mouse </span>
+
+              <data class="cart-item__price" value="40.00"> S/ 40.00 </data>
+
+              <button
+                class="cart-item__remove-button"
+                type="button"
+                aria-label="Eliminar Mouse del carrito"
+              >
+                <span class="fas fa-trash car-item__remove-icon"></span>
+              </button>
+            </li>
+          </ul>
+        </section>
       </div>
     </div>
     <script src="./js/app.js"></script>
