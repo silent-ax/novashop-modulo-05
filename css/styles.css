@@ -1,0 +1,127 @@
+/* =========================
+   NORMALIZE
+   ========================= */
+/* Box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Estilos base */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Márgenes predeterminados */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+/* Contenido multimedia */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img,
+video {
+  block-size: auto;
+}
+
+/* Formularios */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Botones */
+button:enabled {
+  cursor: pointer;
+}
+
+/* Áreas de texto */
+textarea {
+  resize: vertical;
+}
+
+/* =========================
+   VARIABLES
+   ========================= */
+:root {
+  /* Backgrounds */
+  --color-bg-body: #020202;
+  --color-bg-container: #111113;
+  --color-bg-product: #1f1f21;
+
+  /* Borders */
+  --color-border: #3f3e40;
+
+  /* Typography */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #bdbdbe;
+  --color-text-inverse: #000000;
+
+  /* Primary */
+  --color-primary: #70f1bb;
+  --color-primary-hover: #4de5a7;
+
+  /* Secondary */
+  --color-secondary: #0e3224;
+  --color-secondary-hover: #164a35;
+
+  /* Feedback */
+  --color-danger: #ff6b6b;
+  --color-focus: #70f1bb;
+
+  /* Spacing */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem; /* 4px */
+  --spacing-2: 0.5rem; /* 8px */
+  --spacing-3: 0.75rem; /* 12px */
+  --spacing-4: 1rem; /* 16px */
+  --spacing-5: 1.25rem; /* 20px */
+  --spacing-6: 1.5rem; /* 24px */
+  --spacing-8: 2rem; /* 32px */
+  --spacing-10: 2.5rem; /* 40px */
+  --spacing-12: 3rem; /* 48px */
+  --spacing-16: 4rem; /* 64px */
+  --spacing-20: 5rem; /* 80px */
+  --spacing-24: 6rem; /* 96px */
+}
+
+/* =========================
+   STYLES
+   ========================= */
+
+* {
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--color-bg-body);
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: var(--spacing-4);
+}
