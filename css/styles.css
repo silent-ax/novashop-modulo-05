@@ -1,6 +1,6 @@
 /* =========================
-   NORMALIZE
-   ========================= */
+NORMALIZE
+============================ */
 /* Box sizing */
 *,
 *::before,
@@ -66,8 +66,8 @@ textarea {
 }
 
 /* =========================
-   VARIABLES
-   ========================= */
+VARIABLES
+============================ */
 :root {
   /* Backgrounds */
   --color-bg-body: #020202;
@@ -111,8 +111,8 @@ textarea {
 }
 
 /* =========================
-   STYLES
-   ========================= */
+STYLES
+============================ */
 
 * {
   font-family: "Inter", sans-serif;
@@ -127,8 +127,8 @@ body {
 }
 
 /* =========================
-   1. CONTENEDOR PRINCIPAL
-   ========================= */
+1. CONTENEDOR PRINCIPAL
+============================ */
 
 .shop {
   display: flex;
@@ -142,8 +142,8 @@ body {
 }
 
 /* =========================
-    2. CABECERA DE LA TIENDA
-   ========================= */
+2. CABECERA DE LA TIENDA
+============================ */
 
 .shop-header {
   display: flex;
@@ -194,8 +194,8 @@ body {
 }
 
 /* =========================
-   CONTENIDO PRINCIPAL
-   ========================= */
+3. CONTENIDO PRINCIPAL
+============================ */
 
 .shop__content {
   display: flex;
@@ -204,8 +204,8 @@ body {
 }
 
 /* =========================
-   CATÁLOGO DE PRODUCTOS
-   ========================= */
+4. CATÁLOGO DE PRODUCTOS
+============================ */
 
 .product-list {
   display: flex;
@@ -229,9 +229,9 @@ body {
   margin-bottom: var(--spacing-3);
 }
 
-/* ========================================
+/* =========================
 5. COMPONENTE PRODUCTO
-======================================== */
+============================ */
 
 .product {
   display: flex;
@@ -274,9 +274,9 @@ body {
   color: var(--color-primary);
 }
 
-/* ========================================
-   6. CARRITO DE COMPRAS
-   ======================================== */
+/* =========================
+6. CARRITO DE COMPRAS
+============================ */
 
 .cart {
   display: flex;
@@ -309,9 +309,9 @@ body {
   padding-bottom: var(--spacing-3);
 }
 
-/* ========================================
-   7. PRODUCTOS DEL CARRITO
-   ======================================== */
+/* =========================
+7. PRODUCTOS DEL CARRITO
+============================ */
 
 .cart-item {
   display: flex;
@@ -341,4 +341,56 @@ body {
 
 .car-item__remove-icon {
   color: var(--color-text-primary);
+}
+
+/* =========================
+8. RESUMEN DE COMPRA
+============================ */
+
+.cart__summary {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacing-2);
+}
+
+.cart__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+}
+
+.cart__total-label {
+  font-weight: bold;
+  color: var(--color-text-primary);
+}
+
+.cart__total-amount {
+  color: var(--color-text-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.cart__checkout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--spacing-1);
+  color: var(--color-text-inverse);
+  width: 100%;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: var(--spacing-2);
+  transition: background-color 0.2s;
+}
+
+.cart__checkout-button:hover,
+.cart__checkout-button:focus-visible {
+  background-color: var(--color-primary-hover);
+}
+
+.cart__checkout-icon {
+  font-size: 1rem;
 }
