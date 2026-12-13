@@ -125,3 +125,18 @@ body {
   min-height: 100svh;
   padding: var(--spacing-4);
 }
+
+/* =========================
+   1. CONTENEDOR PRINCIPAL
+   ========================= */
+
+.shop {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--spacing-2);
+  width: min(35rem, 100%);
+  padding: var(--spacing-4);
+  background-color: var(--color-bg-container);
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+}
