@@ -31,6 +31,14 @@
 
   const cart = new Map();
 
+  function addProduct(productId) {
+    const product = products.get(productId);
+
+    if (!product) return;
+
+    cart.set(productId, product);
+  }
+
   function formatCurrency(value) {
     return currencyFormatter.format(value);
   }
@@ -105,6 +113,20 @@
 
     productList.replaceChildren(...productItems);
   }
+
+  productList.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-product-item='button']");
+
+    if (!button) return;
+
+    const product = button.closest("[data-product-id]");
+
+    const productId = Number(product.dataset.productId);
+
+    addProduct(productId);
+
+    renderCartItems(cart, cartItems, cartCount, headerCartCount);
+  });
 
   function init() {
     renderProducts(products, productList);
