@@ -39,6 +39,14 @@
     cart.set(productId, product);
   }
 
+  function removeProduct(productId) {
+    const productExists = products.has(productId);
+
+    if (!productExists) return;
+
+    cart.delete(productId);
+  }
+
   function formatCurrency(value) {
     return currencyFormatter.format(value);
   }
@@ -124,6 +132,18 @@
     const productId = Number(product.dataset.productId);
 
     addProduct(productId);
+
+    renderCartItems(cart, cartItems, cartCount, headerCartCount);
+  });
+
+  cartItems.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-cart-item='button']");
+
+    if (!button) return;
+
+    const productId = Number(button.dataset.cartItemId);
+
+    removeProduct(productId);
 
     renderCartItems(cart, cartItems, cartCount, headerCartCount);
   });
