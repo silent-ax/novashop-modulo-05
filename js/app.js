@@ -19,6 +19,7 @@
   );
   const headerCart = document.querySelector("[data-js='header-cart']");
   const cartTotal = document.querySelector("[data-js='cart-total']");
+  const checkoutButton = document.querySelector("[data-js='checkout-button']");
 
   const currencyFormatter = new Intl.NumberFormat("es-PE", {
     style: "currency",
@@ -135,6 +136,7 @@
     headerCart,
     headerCartCount,
     cartTotal,
+    checkoutButton,
   ) {
     const count = getCarCount(cart);
     const total = getCartTotal(cart);
@@ -151,6 +153,8 @@
 
     cartTotal.value = total;
     cartTotal.textContent = formatCurrency(total);
+
+    checkoutButton.disabled = count === 0;
   }
 
   function renderCart(
@@ -160,9 +164,17 @@
     headerCart,
     headerCartCount,
     cartTotal,
+    checkoutButton,
   ) {
     renderCartItems(cart, cartItems);
-    renderSummary(cart, cartCount, headerCart, headerCartCount, cartTotal);
+    renderSummary(
+      cart,
+      cartCount,
+      headerCart,
+      headerCartCount,
+      cartTotal,
+      checkoutButton,
+    );
   }
 
   productList.addEventListener("click", (e) => {
@@ -183,6 +195,7 @@
       headerCart,
       headerCartCount,
       cartTotal,
+      checkoutButton,
     );
   });
 
@@ -202,7 +215,31 @@
       headerCart,
       headerCartCount,
       cartTotal,
+      checkoutButton,
     );
+  });
+
+  checkoutButton.addEventListener("click", (e) => {
+    if (cart.size === 0) return;
+
+    const total = formatCurrency(getCartTotal(cart));
+
+    const confirmed = confirm(`¿Deseas confirma tu compra por ${total}?`);
+
+    if (!confirmed) return;
+
+    cart.clear();
+    renderCart(
+      cart,
+      cartItems,
+      cartCount,
+      headerCart,
+      headerCartCount,
+      cartTotal,
+      checkoutButton,
+    );
+
+    window.alert("¡Compra realizada correctamente!");
   });
 
   function init() {
@@ -215,6 +252,7 @@
       headerCart,
       headerCartCount,
       cartTotal,
+      checkoutButton,
     );
   }
 })();
