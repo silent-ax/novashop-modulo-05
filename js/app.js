@@ -9,6 +9,14 @@
   const productItemTemplate = document.querySelector(
     "[data-js='product-item-template']",
   );
+  const cartItems = document.querySelector("[data-js='cart-items']");
+  const cartItemTemplate = document.querySelector(
+    "[data-js='cart-item-template']",
+  );
+  const cartCount = document.querySelector("[data-js='cart-count']");
+  const headerCartCount = document.querySelector(
+    "[data-js='header-cart-count']",
+  );
 
   const currencyFormatter = new Intl.NumberFormat("es-PE", {
     style: "currency",
@@ -20,6 +28,8 @@
     [2, { id: 2, name: "Audifonos", price: 60 }],
     [3, { id: 3, name: "Mouse", price: 70 }],
   ]);
+
+  const cart = new Map();
 
   function formatCurrency(value) {
     return currencyFormatter.format(value);
@@ -46,6 +56,50 @@
     return item;
   }
 
+  function createCartItem(product) {
+    const cartItem = cartItemTemplate.content.firstElementChild.cloneNode(true);
+
+    const cartItemName = cartItem.querySelector("[data-cart-item='name']");
+    const cartItemPrice = cartItem.querySelector("[data-cart-item='price']");
+    const cartItemRemoveButton = cartItem.querySelector(
+      "[data-cart-item='button']",
+    );
+
+    cartItemName.textContent = product.name;
+
+    cartItemPrice.value = product.price;
+    cartItemPrice.textContent = formatCurrency(product.price);
+
+    cartItemRemoveButton.dataset.cartItemId = product.id;
+
+    cartItemRemoveButton.setAttribute(
+      "aria-label",
+      `Eliminar ${product.name} del carrito`,
+    );
+
+    return cartItem;
+  }
+
+  function renderCartItems(cart, cartItems, cartCount, headerCartCount) {
+    cartCount.textContent = `${cart.size} productos`;
+    headerCartCount.textContent = cart.size;
+
+    if (cart.size === 0) {
+      const message = document.createElement("li");
+
+      message.className = "cart__empty-message";
+      message.textContent = "Tu carrito está vacío";
+
+      cartItems.replaceChildren(message);
+
+      return;
+    }
+
+    const items = cart.values().map(createCartItem);
+
+    cartItems.replaceChildren(...items);
+  }
+
   function renderProducts(products, productList) {
     const productItems = products.values().map(createProductItem);
 
@@ -54,5 +108,6 @@
 
   function init() {
     renderProducts(products, productList);
+    renderCartItems(cart, cartItems, cartCount, headerCartCount);
   }
 })();

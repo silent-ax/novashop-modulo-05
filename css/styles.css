@@ -343,6 +343,10 @@ body {
   color: var(--color-text-primary);
 }
 
+.cart__empty-message {
+  color: var(--color-text-secondary);
+}
+
 /* =========================
 8. RESUMEN DE COMPRA
 ============================ */

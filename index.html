@@ -37,7 +37,14 @@
           aria-label="Mi carrito de productos"
         >
           <span class="shop-header__cart-icon fas fa-cart-shopping"></span>
-          <span class="shop-header__cart-count" aria-hidden="true"> 2 </span>
+          <span
+            class="shop-header__cart-count"
+            aria-hidden="true"
+            data-js="header-cart-count"
+            =""
+          >
+            0
+          </span>
         </a>
       </header>
 
@@ -90,21 +97,32 @@
           <header class="cart__header">
             <h2 class="cart__title" id="cart-title">Mi carrito</h2>
 
-            <span class="cart__count" aria-live="polite"> 2 productos </span>
+            <span class="cart__count" aria-live="polite" data-js="cart-count">
+              0 productos
+            </span>
           </header>
 
-          <ul class="cart__items">
+          <ul class="cart__items" data-js="cart-items">
             <!-- ADDED PRODUCT -->
-            <template>
+            <template data-js="cart-item-template">
               <li class="cart-item">
-                <span class="cart-item__name"> Teclado </span>
+                <span class="cart-item__name" data-cart-item="name">
+                  Teclado
+                </span>
 
-                <data class="cart-item__price" value="80.00"> S/ 80.00 </data>
+                <data
+                  class="cart-item__price"
+                  value="80.00"
+                  data-cart-item="price"
+                >
+                  S/ 80.00
+                </data>
 
                 <button
                   class="cart-item__remove-button"
                   type="button"
                   aria-label="Eliminar Teclado del carrito"
+                  data-cart-item="button"
                 >
                   <span class="fas fa-trash car-item__remove-icon"></span>
                 </button>
