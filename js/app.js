@@ -17,6 +17,8 @@
   const headerCartCount = document.querySelector(
     "[data-js='header-cart-count']",
   );
+  const headerCart = document.querySelector("[data-js='header-cart']");
+  const cartTotal = document.querySelector("[data-js='cart-total']");
 
   const currencyFormatter = new Intl.NumberFormat("es-PE", {
     style: "currency",
@@ -45,6 +47,14 @@
     if (!productExists) return;
 
     cart.delete(productId);
+  }
+
+  function getCartTotal(cart) {
+    return cart.values().reduce((total, current) => total + current.price, 0);
+  }
+
+  function getCarCount(cart) {
+    return cart.size;
   }
 
   function formatCurrency(value) {
@@ -96,10 +106,7 @@
     return cartItem;
   }
 
-  function renderCartItems(cart, cartItems, cartCount, headerCartCount) {
-    cartCount.textContent = `${cart.size} productos`;
-    headerCartCount.textContent = cart.size;
-
+  function renderCartItems(cart, cartItems) {
     if (cart.size === 0) {
       const message = document.createElement("li");
 
@@ -122,6 +129,42 @@
     productList.replaceChildren(...productItems);
   }
 
+  function renderSummary(
+    cart,
+    cartCount,
+    headerCart,
+    headerCartCount,
+    cartTotal,
+  ) {
+    const count = getCarCount(cart);
+    const total = getCartTotal(cart);
+
+    const productLabel = count === 1 ? "producto" : "productos";
+
+    cartCount.textContent = `${count} ${productLabel}`;
+    headerCartCount.textContent = count;
+
+    headerCart.setAttribute(
+      "aria-label",
+      `Mi carrito: ${count} ${productLabel}`,
+    );
+
+    cartTotal.value = total;
+    cartTotal.textContent = formatCurrency(total);
+  }
+
+  function renderCart(
+    cart,
+    cartItems,
+    cartCount,
+    headerCart,
+    headerCartCount,
+    cartTotal,
+  ) {
+    renderCartItems(cart, cartItems);
+    renderSummary(cart, cartCount, headerCart, headerCartCount, cartTotal);
+  }
+
   productList.addEventListener("click", (e) => {
     const button = e.target.closest("[data-product-item='button']");
 
@@ -133,7 +176,14 @@
 
     addProduct(productId);
 
-    renderCartItems(cart, cartItems, cartCount, headerCartCount);
+    renderCart(
+      cart,
+      cartItems,
+      cartCount,
+      headerCart,
+      headerCartCount,
+      cartTotal,
+    );
   });
 
   cartItems.addEventListener("click", (e) => {
@@ -145,11 +195,26 @@
 
     removeProduct(productId);
 
-    renderCartItems(cart, cartItems, cartCount, headerCartCount);
+    renderCart(
+      cart,
+      cartItems,
+      cartCount,
+      headerCart,
+      headerCartCount,
+      cartTotal,
+    );
   });
 
   function init() {
     renderProducts(products, productList);
-    renderCartItems(cart, cartItems, cartCount, headerCartCount);
+
+    renderCart(
+      cart,
+      cartItems,
+      cartCount,
+      headerCart,
+      headerCartCount,
+      cartTotal,
+    );
   }
 })();
