@@ -11,15 +11,12 @@
 # ==========================================
 debug.log
 errors.log
-*.log
 
 # ==========================================
 # Archivos temporales y copias de seguridad
 # ==========================================
 temp.tmp
 backup.bak
-*.bak
-*.tmp
 
 # ==========================================
 # Archivos generados por el sistema operativo
@@ -27,25 +24,22 @@ backup.bak
 .DS_Store
 Thumbs.db
 
-assets/dist/sample.js
-
 # ==========================================
 # Archivos de caché
 # ==========================================
-cache/session.json
+cache/*.json
 
 # ==========================================
 # Archivos compilados y de distribución
 # ==========================================
-/dist/bundle.js
+/dist/*.js
 !assets/dist/sample.js
 
 # ==========================================
 # Archivos de depuración y reportes
 # ==========================================
 reports/dev/debug.txt
-reports/deb/api/debug.txt
-reports/**/debug.txt
+reports/dev/api/debug.txt
 !reports/guide.txt
 
 # ==========================================
