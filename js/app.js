@@ -53,6 +53,14 @@
     return cartItem.price * cartItem.quantity;
   }
 
+  function decreaseProductQuantity(productId) {
+    const cartItem = cart.get(productId);
+
+    if (!cartItem || cartItem.quantity <= 1) return;
+
+    cartItem.quantity -= 1;
+  }
+
   function removeProduct(productId) {
     cart.delete(productId);
   }
@@ -108,6 +116,12 @@
     const cartItemSubtotal = cartItem.querySelector(
       "[data-cart-item='subtotal']",
     );
+
+    const decreaseButton = cartItem.querySelector(
+      "[data-cart-item='decrease']",
+    );
+
+    decreaseButton.disabled = product.quantity <= 1;
 
     cartItemName.textContent = product.name;
 
@@ -224,7 +238,7 @@
   });
 
   cartItems.addEventListener("click", (e) => {
-    const button = e.target.closest("[data-cart-item='button']");
+    const button = e.target.closest("button[data-cart-item]");
 
     if (!button) return;
 
@@ -233,9 +247,23 @@
     if (!cartItem) return;
 
     const productId = Number(cartItem.dataset.cartItemId);
+    const action = button.dataset.cartItem;
 
-    removeProduct(productId);
+    switch (action) {
+      case "increase":
+        console.log("entro");
+        addProduct(productId);
+        break;
+      case "decrease":
+        decreaseProductQuantity(productId);
+        break;
+      case "button":
+        removeProduct(productId);
 
+        break;
+      default:
+        return;
+    }
     renderCart(
       cart,
       cartItems,

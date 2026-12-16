@@ -367,8 +367,13 @@ body {
   place-items: center;
 }
 
-.cart-item__quantity-button:hover {
+.cart-item__quantity-button:not(:disabled):hover {
   background-color: var(--color-border);
+}
+
+.cart-item__quantity-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .cart-item__quantity-value {
