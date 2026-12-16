@@ -39,7 +39,18 @@
 
     if (!product) return;
 
-    cart.set(productId, product);
+    const cartItem = cart.get(productId);
+
+    if (cartItem) {
+      cartItem.quantity += 1;
+      return;
+    }
+
+    cart.set(productId, { ...product, quantity: 1 });
+  }
+
+  function getCartItemSubtotal(cartItem) {
+    return cartItem.price * cartItem.quantity;
   }
 
   function removeProduct(productId) {
@@ -47,11 +58,13 @@
   }
 
   function getCartTotal(cart) {
-    return cart.values().reduce((total, current) => total + current.price, 0);
+    return cart
+      .values()
+      .reduce((total, item) => total + getCartItemSubtotal(item), 0);
   }
 
   function getCartCount(cart) {
-    return cart.size;
+    return cart.values().reduce((total, item) => total + item.quantity, 0);
   }
 
   function formatCurrency(value) {
@@ -88,10 +101,25 @@
       "[data-cart-item='button']",
     );
 
+    const cartItemQuantity = cartItem.querySelector(
+      "[data-cart-item='quantity']",
+    );
+
+    const cartItemSubtotal = cartItem.querySelector(
+      "[data-cart-item='subtotal']",
+    );
+
     cartItemName.textContent = product.name;
 
     cartItemPrice.value = product.price;
     cartItemPrice.textContent = formatCurrency(product.price);
+
+    cartItemQuantity.textContent = product.quantity;
+
+    const subtotal = getCartItemSubtotal(product);
+
+    cartItemSubtotal.value = subtotal;
+    cartItemSubtotal.textContent = formatCurrency(subtotal);
 
     cartItem.dataset.cartItemId = product.id;
 
