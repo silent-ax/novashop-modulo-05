@@ -107,26 +107,73 @@
             <!-- ADDED PRODUCT -->
             <template data-js="cart-item-template">
               <li class="cart-item">
-                <span class="cart-item__name" data-cart-item="name">
-                  Teclado
-                </span>
+                <div class="cart-item__info">
+                  <span class="cart-item__name" data-cart-item="name">
+                    Teclado
+                  </span>
 
-                <data
-                  class="cart-item__price"
-                  value="80.00"
-                  data-cart-item="price"
-                >
-                  S/ 80.00
-                </data>
+                  <data
+                    class="cart-item__price"
+                    value="80.00"
+                    data-cart-item="price"
+                  >
+                    S/ 80.00
+                  </data>
+                </div>
 
-                <button
-                  class="cart-item__remove-button"
-                  type="button"
-                  aria-label="Eliminar Teclado del carrito"
-                  data-cart-item="button"
-                >
-                  <span class="fas fa-trash car-item__remove-icon"></span>
-                </button>
+                <div class="cart-item__actions">
+                  <div
+                    class="cart-item__quantity"
+                    role="group"
+                    aria-label="Cantidad de Teclado"
+                  >
+                    <button
+                      class="cart-item__quantity-button"
+                      type="button"
+                      aria-label="Disminuir cantidad"
+                      data-cart-item="decrease"
+                    >
+                      <span class="fas fa-minus" aria-hidden="true"></span>
+                    </button>
+
+                    <span
+                      class="cart-item__quantity-value"
+                      data-cart-item="quantity"
+                      aria-live="polite"
+                    >
+                      0
+                    </span>
+
+                    <button
+                      class="cart-item__quantity-button"
+                      type="button"
+                      aria-label="Aumentar cantidad"
+                      data-cart-item="increase"
+                    >
+                      <span class="fas fa-plus" aria-hidden="true"></span>
+                    </button>
+                  </div>
+
+                  <data
+                    class="cart-item__subtotal"
+                    value="240.00"
+                    data-cart-item="subtotal"
+                  >
+                    0
+                  </data>
+
+                  <button
+                    class="cart-item__remove-button"
+                    type="button"
+                    aria-label="Eliminar Teclado del carrito"
+                    data-cart-item="button"
+                  >
+                    <span
+                      class="fas fa-trash cart-item__remove-icon"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
               </li>
             </template>
           </ul>
