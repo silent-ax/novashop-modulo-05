@@ -93,7 +93,7 @@
     cartItemPrice.value = product.price;
     cartItemPrice.textContent = formatCurrency(product.price);
 
-    cartItemRemoveButton.dataset.cartItemId = product.id;
+    cartItem.dataset.cartItemId = product.id;
 
     cartItemRemoveButton.setAttribute(
       "aria-label",
@@ -200,7 +200,11 @@
 
     if (!button) return;
 
-    const productId = Number(button.dataset.cartItemId);
+    const cartItem = button.closest("[data-cart-item-id]");
+
+    if (!cartItem) return;
+
+    const productId = Number(cartItem.dataset.cartItemId);
 
     removeProduct(productId);
 
