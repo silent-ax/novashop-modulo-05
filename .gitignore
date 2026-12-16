@@ -52,3 +52,9 @@ reports/**/debug.txt
 # Documentacion del proyecto
 # ==========================================
 !README.md
+
+# ==========================================
+# Configuracion local
+# ==========================================
+
+local-data/config.local.json
