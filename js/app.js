@@ -267,6 +267,8 @@
     const productId = Number(cartItem.dataset.cartItemId);
     const action = button.dataset.cartItem;
 
+    const hadFocus = document.activeElement === button;
+
     switch (action) {
       case "increase":
         console.log("entro");
@@ -291,6 +293,22 @@
       cartTotal,
       checkoutButton,
     );
+
+    if (hadFocus && action !== "button") {
+      const updatedItem = cartItems.querySelector(
+        `[data-cart-item-id="${productId}"]`,
+      );
+
+      const updatedButton = updatedItem?.querySelector(
+        `[data-cart-item="${action}"]`,
+      );
+
+      if (updatedButton?.disabled) {
+        updatedItem.querySelector("[data-cart-item='increase']")?.focus();
+      } else {
+        updatedButton?.focus();
+      }
+    }
   });
 
   checkoutButton.addEventListener("click", (e) => {
