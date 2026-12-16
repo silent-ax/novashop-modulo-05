@@ -121,6 +121,12 @@
       "[data-cart-item='decrease']",
     );
 
+    const increaseButton = cartItem.querySelector(
+      "[data-cart-item='increase']",
+    );
+
+    const quantityGroup = cartItem.querySelector(".cart-item__quantity");
+
     decreaseButton.disabled = product.quantity <= 1;
 
     cartItemName.textContent = product.name;
@@ -140,6 +146,18 @@
     cartItemRemoveButton.setAttribute(
       "aria-label",
       `Eliminar ${product.name} del carrito`,
+    );
+
+    quantityGroup.setAttribute("aria-label", `Cantidad de ${product.name}`);
+
+    decreaseButton.setAttribute(
+      "aria-label",
+      `Disminuir cantidad de ${product.name}`,
+    );
+
+    increaseButton.setAttribute(
+      "aria-label",
+      `Aumentar cantidad de ${product.name}`,
     );
 
     return cartItem;
