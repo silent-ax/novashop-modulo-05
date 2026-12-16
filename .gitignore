@@ -1,0 +1,54 @@
+# ==========================================
+# Variables de entorno
+# ==========================================
+.env
+.env.local
+.env.production
+!.env.example
+
+# ==========================================
+# Archivos de registro (logs)
+# ==========================================
+debug.log
+errors.log
+*.log
+
+# ==========================================
+# Archivos temporales y copias de seguridad
+# ==========================================
+temp.tmp
+backup.bak
+*.bak
+*.tmp
+
+# ==========================================
+# Archivos generados por el sistema operativo
+# ==========================================
+.DS_Store
+Thumbs.db
+
+assets/dist/sample.js
+
+# ==========================================
+# Archivos de caché
+# ==========================================
+cache/session.json
+
+# ==========================================
+# Archivos compilados y de distribución
+# ==========================================
+/dist/bundle.js
+!assets/dist/sample.js
+
+# ==========================================
+# Archivos de depuración y reportes
+# ==========================================
+reports/dev/debug.txt
+reports/deb/api/debug.txt
+reports/**/debug.txt
+!reports/guide.txt
+
+# ==========================================
+# Documentacion del proyecto
+# ==========================================
+!README.md
