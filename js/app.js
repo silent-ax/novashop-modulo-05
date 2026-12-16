@@ -43,10 +43,6 @@
   }
 
   function removeProduct(productId) {
-    const productExists = products.has(productId);
-
-    if (!productExists) return;
-
     cart.delete(productId);
   }
 
