@@ -50,7 +50,7 @@
     return cart.values().reduce((total, current) => total + current.price, 0);
   }
 
-  function getCarCount(cart) {
+  function getCartCount(cart) {
     return cart.size;
   }
 
@@ -134,7 +134,7 @@
     cartTotal,
     checkoutButton,
   ) {
-    const count = getCarCount(cart);
+    const count = getCartCount(cart);
     const total = getCartTotal(cart);
 
     const productLabel = count === 1 ? "producto" : "productos";
