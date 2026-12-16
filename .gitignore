@@ -51,4 +51,5 @@ reports/dev/api/debug.txt
 # Configuracion local
 # ==========================================
 
-local-data/config.local.json
+local-data/
+config.local.json
