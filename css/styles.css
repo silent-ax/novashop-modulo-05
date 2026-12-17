@@ -294,7 +294,7 @@ body {
 
 .cart__title {
   color: var(--color-text-primary);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .cart__count {
