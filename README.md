@@ -18,6 +18,14 @@ Sus objetivos específicos son:
 - Aplicar principios de Clean Code, DRY, KISS y YAGNI según las necesidades del proyecto.
 - Practicar el control de versiones con Git, commits atómicos y Conventional Commits.
 
+### Metodologías y prácticas
+
+- **BEM (Block, Element, Modifier):** organización y nomenclatura de clases CSS.
+- **Clean Code:** nombres descriptivos y funciones con responsabilidades definidas.
+- **DRY:** reutilización de funciones de renderizado, formato monetario y cálculo.
+- **KISS y YAGNI:** soluciones nativas y directas, sin dependencias o abstracciones innecesarias.
+- **Conventional Commits:** convención para describir los cambios en el historial de Git.
+
 ## Instalación y ejecución
 
 ### Requisitos
