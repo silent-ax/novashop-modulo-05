@@ -2,7 +2,7 @@
 
 (() => {
   document.addEventListener("DOMContentLoaded", () => {
-    init();
+    initilize();
   });
 
   const productList = document.querySelector("[data-js='product-list']");
@@ -334,7 +334,7 @@
     window.alert("¡Compra realizada correctamente!");
   });
 
-  function init() {
+  function initilize() {
     renderProducts(products, productList);
 
     renderCart(
