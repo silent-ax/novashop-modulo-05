@@ -241,7 +241,7 @@ body {
   align-items: center;
   background-color: var(--color-bg-gray);
   border-radius: 10px;
-  padding: var(--spacing-1) var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
 }
 
 .product__name {
