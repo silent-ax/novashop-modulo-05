@@ -18,17 +18,6 @@ Sus objetivos específicos son:
 - Aplicar principios de Clean Code, DRY, KISS y YAGNI según las necesidades del proyecto.
 - Practicar el control de versiones con Git, commits atómicos y Conventional Commits.
 
-### Características
-
-- Visualización dinámica del catálogo de productos.
-- Incorporación y eliminación de productos del carrito.
-- Visualización del estado vacío del carrito.
-- Actualización automática del contador de productos y del importe total.
-- Formato monetario en soles peruanos (PEN).
-- Confirmación de compra mediante un diálogo nativo del navegador.
-- Vaciado del carrito después de confirmar la compra.
-- Deshabilitación del botón de compra cuando el carrito está vacío.
-
 ### Metodologías y prácticas
 
 - **BEM (Block, Element, Modifier):** organización y nomenclatura de clases CSS.
