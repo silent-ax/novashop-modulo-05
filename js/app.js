@@ -50,7 +50,7 @@
   }
 
   function getCartItemSubtotal(cartItem) {
-    return cartItem.price;
+    return cartItem.price * cartItem.quantity;
   }
 
   function decreaseProductQuantity(productId) {
