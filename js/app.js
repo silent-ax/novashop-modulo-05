@@ -27,7 +27,7 @@
   });
 
   const products = new Map([
-    [1, { id: 1, name: "Teclado", price: 80 }],
+    [1, { id: 1, name: "Teclado", price: 90 }],
     [2, { id: 2, name: "Audifonos", price: 60 }],
     [3, { id: 3, name: "Mouse", price: 70 }],
   ]);
