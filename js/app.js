@@ -168,7 +168,8 @@
       const message = document.createElement("li");
 
       message.className = "cart__empty-message";
-      message.textContent = "Tu carrito está vacío";
+      message.textContent =
+        "Tu carrito está vacío. Agrega un producto para empezar.";
 
       cartItems.replaceChildren(message);
 
