@@ -50,9 +50,8 @@ No se requiere Node.js, npm, una base de datos ni instalar dependencias para eje
 ### Opción 1: ejecución directa
 
 1. Descarga y extrae el proyecto en una carpeta local.
-2. Si deseas utilizar la gestión de cantidades, integra el archivo `app.js` actualizado en `js/app.js`.
-3. Abre la carpeta `proyecto-integrador-novashop`.
-4. Abre el archivo `index.html` en tu navegador.
+2. Abre la carpeta `proyecto-integrador-novashop`.
+3. Abre el archivo `index.html` en tu navegador.
 
 ### Opción 2: servidor local con Live Server
 
@@ -80,7 +79,7 @@ Abre [http://localhost:8000](http://localhost:8000) en tu navegador. Para detene
 
 1. Selecciona un producto del catálogo y presiona **Agregar**.
 2. Consulta el producto incorporado en la sección **Mi carrito**.
-3. Con la versión actualizada, ajusta su cantidad mediante los botones `+` y `−`.
+3. Ajusta la cantidad del producto mediante los botones `+` y `−`.
 4. Si deseas retirar un producto, utiliza el botón con el icono de papelera.
 5. Revisa el importe total y presiona **Finalizar compra**.
 6. Confirma o cancela la operación en el diálogo del navegador. Si confirmas, el carrito se vaciará y se mostrará un mensaje de éxito.
