@@ -283,7 +283,7 @@ body {
 .cart {
   display: flex;
   flex-direction: column;
-  row-gap: var(--spacing-2);
+  row-gap: var(--spacing-4);
 }
 
 .cart__header {
