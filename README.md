@@ -78,7 +78,7 @@ Abre [http://localhost:8000](http://localhost:8000) en tu navegador. Para detene
 ## Uso de la aplicación
 
 1. Selecciona un producto del catálogo y presiona **Agregar**.
-2. Consulta el producto incorporado en la sección **Mi carrito**.
+2. Consulta el producto incorporado en la sección **Mi carrito de compras**.
 3. Ajusta la cantidad del producto mediante los botones `+` y `−`.
 4. Si deseas retirar un producto, utiliza el botón con el icono de papelera.
 5. Revisa el importe total y presiona **Finalizar compra**.
