@@ -316,7 +316,7 @@
 
     const total = formatCurrency(getCartTotal(cart));
 
-    const confirmed = confirm(`¿Deseas confirma tu compra por ${total}?`);
+    const confirmed = confirm(`¿Deseas confirmar tu compra por ${total}?`);
 
     if (!confirmed) return;
 
