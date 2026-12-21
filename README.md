@@ -50,9 +50,8 @@ No se requiere Node.js, npm, una base de datos ni instalar dependencias para eje
 
 ### Opción 1: ejecución directa
 
-1. Descarga y extrae el proyecto en una carpeta local.
-2. Abre la carpeta `proyecto-integrador-novashop`.
-3. Abre el archivo `index.html` en tu navegador.
+1. Abre la carpeta local de NovaShop que contiene [index.html](./index.html).
+2. Abre ese archivo en un navegador actualizado.
 
 ### Opción 2: servidor local con Live Server
 
@@ -84,3 +83,20 @@ Abre [http://localhost:8000](http://localhost:8000) en tu navegador. Para detene
 4. Si deseas retirar un producto, utiliza el botón con el icono de papelera.
 5. Revisa el importe total y presiona **Finalizar compra**.
 6. En el diálogo del navegador, **Cancelar** conserva los productos y sus cantidades. **Aceptar** vacía el carrito y muestra un mensaje de éxito.
+
+## Prueba rápida del carrito
+
+1. Con el carrito vacío, agrega un **Mouse** de S/ 85.
+2. Pulsa `+` una vez en el carrito. El total debe ser **S/ 170** por dos unidades.
+3. Selecciona **Finalizar compra** y cancela la operación. Deben quedar dos unidades.
+
+## Alcance de la simulación
+
+El carrito se mantiene en memoria y se vacía al recargar la página.
+La aplicación no procesa pagos reales.
+
+Consulta la [lógica del carrito](./js/app.js) y los [estilos](./css/styles.css).
+
+## Licencia
+
+Este repositorio no incluye una licencia de código abierto.
