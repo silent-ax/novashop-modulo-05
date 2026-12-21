@@ -83,4 +83,4 @@ Abre [http://localhost:8000](http://localhost:8000) en tu navegador. Para detene
 3. Ajusta la cantidad del producto mediante los botones `+` y `−`.
 4. Si deseas retirar un producto, utiliza el botón con el icono de papelera.
 5. Revisa el importe total y presiona **Finalizar compra**.
-6. Confirma o cancela la operación en el diálogo del navegador. Si confirmas, el carrito se vaciará y se mostrará un mensaje de éxito.
+6. Si cancelas la compra en el diálogo del navegador, el carrito conserva sus productos y cantidades.
