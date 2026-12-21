@@ -22,6 +22,7 @@ Sus objetivos específicos son:
 
 - Visualización dinámica del catálogo de productos.
 - Incorporación y eliminación de productos del carrito.
+- Ajuste de cantidades desde el carrito con los botones `+` y `−`.
 - Visualización del estado vacío del carrito.
 - Actualización automática del contador de productos y del importe total.
 - Formato monetario en soles peruanos (PEN).
