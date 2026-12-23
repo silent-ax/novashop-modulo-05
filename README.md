@@ -97,6 +97,8 @@ La aplicación no procesa pagos reales.
 
 Consulta la [lógica del carrito](./js/app.js) y los [estilos](./css/styles.css).
 
+Consulta también la [guía de controles del carrito](./docs/cart-controls.md).
+
 ## Licencia
 
 Este repositorio no incluye una licencia de código abierto.
